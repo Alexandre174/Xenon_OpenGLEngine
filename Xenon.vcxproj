@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{a49ca55b-1acf-4468-acc4-5010a0dd3a14}</ProjectGuid>
+    <RootNamespace>Xenon</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)Xenon;$(ProjectDir)EngineLib\Include;$(ProjectDir)EngineLib\Include\BoberEngine;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)EngineLib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BoberEngine.lib;SDL3.lib;box2dd.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy /Y "$(ProjectDir)EngineLib\bin\SDL3.dll" "$(OutDir)SDL3.dll"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)Xenon;$(ProjectDir)EngineLib\Include;$(ProjectDir)EngineLib\Include\BoberEngine;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)EngineLib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BoberEngine.lib;SDL3.lib;box2dd.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)Xenon;$(ProjectDir)EngineLib\Include;$(ProjectDir)EngineLib\Include\BoberEngine;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)EngineLib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BoberEngine.lib;SDL3.lib;box2dd.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)Xenon;$(ProjectDir)EngineLib\Include;$(ProjectDir)EngineLib\Include\BoberEngine;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)EngineLib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BoberEngine.lib;SDL3.lib;box2dd.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Xenon\EnemyBullet.cpp" />
+    <ClCompile Include="Xenon\EnemyLoner.cpp" />
+    <ClCompile Include="Xenon\EnemyRusher.cpp" />
+    <ClCompile Include="Xenon\EnemyDrone.cpp" />
+    <ClCompile Include="Xenon\AsteroidStoneBig.cpp" />
+    <ClCompile Include="Xenon\AsteroidStoneMedium.cpp" />
+    <ClCompile Include="Xenon\AsteroidStoneSmall.cpp" />
+    <ClCompile Include="Xenon\AsteroidMetal.cpp" />
+    <ClCompile Include="Xenon\AsteroidMetalSmall.cpp" />
+    <ClCompile Include="Xenon\AsteroidMetalMedium.cpp" />
+    <ClCompile Include="Xenon\AsteroidMetalBig.cpp" />
+    <ClCompile Include="Xenon\Companion.cpp" />
+    <ClCompile Include="Xenon\Explosion.cpp" />
+    <ClCompile Include="Xenon\MissileExplosion.cpp" />
+    <ClCompile Include="Xenon\PlayerMissile.cpp" />
+    <ClCompile Include="Xenon\PowerupPickup.cpp" />
+    <ClCompile Include="Xenon\UIFontGlyph.cpp" />
+    <ClCompile Include="Xenon\UIFontGlyphSmall.cpp" />
+    <ClCompile Include="Xenon\UIScoreHUD.cpp" />
+    <ClCompile Include="Xenon\UILifeIcon.cpp" />
+    <ClCompile Include="Xenon\UIPixelRect.cpp" />
+    <ClCompile Include="Xenon\SideWallsLayer.cpp" />
+    <ClCompile Include="Xenon\SpaceShip.cpp" />
+    <ClCompile Include="Xenon\Xenon.cpp" />
+    <ClCompile Include="Xenon\XenonLevel.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Xenon\EnemyBullet.h" />
+    <ClInclude Include="Xenon\EnemyLoner.h" />
+    <ClInclude Include="Xenon\EnemyRusher.h" />
+    <ClInclude Include="Xenon\EnemyDrone.h" />
+    <ClInclude Include="Xenon\AsteroidStoneBig.h" />
+    <ClInclude Include="Xenon\AsteroidStoneMedium.h" />
+    <ClInclude Include="Xenon\AsteroidStoneSmall.h" />
+    <ClInclude Include="Xenon\AsteroidMetal.h" />
+    <ClInclude Include="Xenon\AsteroidMetalSmall.h" />
+    <ClInclude Include="Xenon\AsteroidMetalMedium.h" />
+    <ClInclude Include="Xenon\AsteroidMetalBig.h" />
+    <ClInclude Include="Xenon\Companion.h" />
+    <ClInclude Include="Xenon\Explosion.h" />
+    <ClInclude Include="Xenon\MissileExplosion.h" />
+    <ClInclude Include="Xenon\PlayerMissile.h" />
+    <ClInclude Include="Xenon\PowerupPickup.h" />
+    <ClInclude Include="Xenon\UIFontGlyph.h" />
+    <ClInclude Include="Xenon\UIFontGlyphSmall.h" />
+    <ClInclude Include="Xenon\UIScoreHUD.h" />
+    <ClInclude Include="Xenon\UILifeIcon.h" />
+    <ClInclude Include="Xenon\UIPixelRect.h" />
+    <ClInclude Include="Xenon\SideWallsLayer.h" />
+    <ClInclude Include="Xenon\SpaceShip.h" />
+    <ClInclude Include="Xenon\XenonLevel.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Target Name="CopySDL3Dll" AfterTargets="Build">
+    <Message Text="Copying SDL3.dll to output directory..." Importance="high" />
+    <Copy SourceFiles="$(ProjectDir)EngineLib\bin\SDL3.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Condition="Exists('$(ProjectDir)EngineLib\bin\SDL3.dll')" />
+  </Target>
+</Project>
